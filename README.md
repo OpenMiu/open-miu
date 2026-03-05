@@ -1,36 +1,150 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OpenMiu
 
-## Getting Started
+<p align="center">
+  <strong>Your Gateway to Open Source Contribution</strong>
+</p>
 
-First, run the development server:
+<p align="center">
+  A beginner-friendly platform that helps developers find and contribute to open source projects.
+</p>
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Features
+
+- **🔍 Discover Projects** - Find beginner-friendly repositories with "good first issue" labels
+- **📚 Learning Resources** - Step-by-step guides for Git, GitHub, and open source contribution
+- **🔐 GitHub Authentication** - Sign in with GitHub to get personalized recommendations
+- **📊 Track Progress** - Monitor your contributions and saved repositories
+- **🎨 VS Code-like UI** - Modern dark theme inspired by VS Code
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+ installed
+- A GitHub account
+- GitHub OAuth App credentials
+
+### Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/open-miu.git
+   cd open-miu
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Create a GitHub OAuth App**
+   - Go to [GitHub Developer Settings](https://github.com/settings/developers)
+   - Click "New OAuth App"
+   - Fill in the details:
+     - Application name: `OpenMiu`
+     - Homepage URL: `http://localhost:3000`
+     - Authorization callback URL: `http://localhost:3000/api/auth/callback/github`
+   - Copy the Client ID and Client Secret
+
+4. **Configure environment variables**
+   ```bash
+   cp .env.example .env.local
+   ```
+   
+   Edit `.env.local` with your credentials:
+   ```env
+   GITHUB_CLIENT_ID=your_github_client_id
+   GITHUB_CLIENT_SECRET=your_github_client_secret
+   NEXTAUTH_SECRET=your_random_secret_key
+   NEXTAUTH_URL=http://localhost:3000
+   ```
+   
+   Generate a secret with:
+   ```bash
+   openssl rand -base64 32
+   ```
+
+5. **Run the development server**
+   ```bash
+   npm run dev
+   ```
+
+6. **Open [http://localhost:3000](http://localhost:3000)** in your browser
+
+## 🏗️ Project Structure
+
+```
+open-miu/
+├── src/
+│   ├── app/                    # Next.js App Router pages
+│   │   ├── api/auth/          # NextAuth.js API routes
+│   │   ├── auth/              # Auth pages (signin, error)
+│   │   ├── dashboard/         # User dashboard
+│   │   ├── explore/           # Repository exploration
+│   │   ├── learn/             # Learning resources
+│   │   ├── repo/              # Repository detail pages
+│   │   ├── globals.css        # Global styles with VS Code theme
+│   │   ├── layout.tsx         # Root layout
+│   │   └── page.tsx           # Landing page
+│   ├── components/            # React components
+│   │   ├── Header.tsx
+│   │   ├── Sidebar.tsx
+│   │   ├── Footer.tsx
+│   │   ├── RepositoryCard.tsx
+│   │   ├── IssueCard.tsx
+│   │   └── Providers.tsx
+│   └── types/                 # TypeScript types
+├── public/                    # Static assets (place your logo here)
+├── .env.example              # Environment variables template
+└── package.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎨 Adding Your Logo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Place your logo in the `public/` directory:
+- `public/logo.png` or `public/logo.svg`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then update the Header component to use your logo:
+```tsx
+// src/components/Header.tsx
+<Image src="/logo.png" alt="OpenMiu" width={32} height={32} />
+```
 
-## Learn More
+## 🛠️ Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Framework**: [Next.js 14](https://nextjs.org/) with App Router
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Authentication**: [NextAuth.js](https://next-auth.js.org/)
+- **GitHub API**: [Octokit](https://github.com/octokit/rest.js)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Language**: TypeScript
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📝 Available Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run dev      # Start development server
+npm run build    # Build for production
+npm run start    # Start production server
+npm run lint     # Run ESLint
+```
 
-## Deploy on Vercel
+## 🤝 Contributing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+We welcome contributions! This project itself is beginner-friendly.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 🙏 Acknowledgments
+
+- Inspired by the VS Code design language
+- Built for the open source community
+- Made with ❤️ for beginners
+
